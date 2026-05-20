@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agenda tu cita médica con especialistas acreditados en VitaClinic de forma rápida y sencilla. Convenios con las principales EPS.">
+  <title>VitaClinic - Atención Médica Especializada e Inmediata</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar (Header) -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="logo">
+        <i data-lucide="activity" class="logo-icon"></i>
+        <span>VitaClinic</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#hero">Inicio</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#registro">Agendar Cita</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="admin.html" target="_blank" class="btn btn-secondary">
+          <i data-lucide="layout-dashboard"></i> Panel Admin (CRUD)
+        </a>
+        <a href="#registro" class="btn btn-primary scroll-to">Agendar Ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge">
+          <i data-lucide="star" class="star-icon"></i>
+          <span>La clínica #1 en satisfacción de pacientes</span>
+        </div>
+        <h1>Tu salud no da esperas. <span>Atención médica hoy mismo</span></h1>
+        <p>¿Cansado de esperar semanas por un especialista? En VitaClinic eliminamos las filas y demoras. Te asignamos una cita médica prioritaria en menos de 24 horas.</p>
+        <div class="hero-actions">
+          <a href="#registro" class="btn btn-primary btn-lg scroll-to">Registrarse y Agendar</a>
+          <a href="#especialidades" class="btn btn-outline btn-lg scroll-to">Ver Especialidades</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>&lt; 24h</h3>
+            <p>Tiempo de Espera</p>
+          </div>
+          <div class="stat-item">
+            <h3>45+</h3>
+            <p>Especialistas Activos</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Convenios EPS</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <div class="hero-image-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800" alt="Médico especialista sonriente de VitaClinic" class="hero-image" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Body Component: Specialties Section -->
+  <section id="especialidades" class="specialties">
+    <div class="container">
+      <div class="section-header">
+        <h2>Atención Especializada y Humanizada</h2>
+        <p>Selecciona la especialidad que requieres. Contamos con tecnología de punta y profesionales acreditados listos para atenderte.</p>
+      </div>
+      <div class="specialties-grid">
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="stethoscope"></i></div>
+          <h3>Medicina General</h3>
+          <p>Chequeos rutinarios, diagnóstico inicial de síntomas comunes y derivación médica guiada.</p>
+        </div>
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="baby"></i></div>
+          <h3>Pediatría</h3>
+          <p>Cuidado atento y experto para los más pequeños. Monitoreo de crecimiento y vacunación.</p>
+        </div>
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="heart-pulse"></i></div>
+          <h3>Cardiología</h3>
+          <p>Evaluación y tratamiento integral para el cuidado de tu salud cardiovascular y prevención.</p>
+        </div>
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="brain"></i></div>
+          <h3>Neurología</h3>
+          <p>Diagnóstico de migrañas, dolores de cabeza crónicos y trastornos del sistema nervioso.</p>
+        </div>
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="smile"></i></div>
+          <h3>Odontología</h3>
+          <p>Tratamientos dentales estéticos y correctivos, limpieza profesional e implantes.</p>
+        </div>
+        <div class="specialty-card">
+          <div class="card-icon"><i data-lucide="activity"></i></div>
+          <h3>Dermatología</h3>
+          <p>Cuidado clínico de la piel, control de manchas, acné, lunares y afecciones cutáneas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Body Component: Benefits & Trust Section -->
+  <section id="beneficios" class="benefits">
+    <div class="container benefits-container">
+      <div class="benefits-text">
+        <h2>¿Por qué los pacientes nos eligen?</h2>
+        <p>Nuestro modelo de atención combina tecnología médica avanzada con canales de comunicación inmediatos para que accedas a tu salud en el momento en que la necesitas.</p>
+        
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <i data-lucide="clock-4"></i>
+            <h4>Agendamiento en 15 Minutos</h4>
+            <p>Diligencias tus datos y nuestro equipo te llama de inmediato para confirmar el horario.</p>
+          </div>
+          <div class="benefit-card">
+            <i data-lucide="check-square"></i>
+            <h4>Sencillo y sin Trámites</h4>
+            <p>Nosotros nos encargamos del papeleo de autorización con tu EPS o medicina prepagada.</p>
+          </div>
+          <div class="benefit-card">
+            <i data-lucide="smartphone"></i>
+            <h4>Alertas Directas en WhatsApp</h4>
+            <p>Recibe recordatorios de tu cita, recetas médicas y órdenes de laboratorio directamente en tu celular.</p>
+          </div>
+          <div class="benefit-card">
+            <i data-lucide="users"></i>
+            <h4>Especialistas Certificados</h4>
+            <p>Todos nuestros médicos pertenecen a asociaciones nacionales e internacionales del sector salud.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust signals / EPS grid -->
+      <div class="eps-section">
+        <h3>Convenios con Principales EPS</h3>
+        <p class="eps-subtitle">Atendemos citas a través de las siguientes entidades aseguradoras y planes complementarios:</p>
+        <div class="eps-grid">
+          <div class="eps-logo-card"><span>SURA</span></div>
+          <div class="eps-logo-card"><span>Sanitas</span></div>
+          <div class="eps-logo-card"><span>Compensar</span></div>
+          <div class="eps-logo-card"><span>Coomeva</span></div>
+          <div class="eps-logo-card"><span>Salud Total</span></div>
+          <div class="eps-logo-card"><span>Nueva EPS</span></div>
+        </div>
+        <div class="particular-badge">
+          <i data-lucide="check"></i> También atendemos de forma particular sin EPS.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intelligent Query Section -->
+  <section id="analitica-prompt" class="prompt-analytics">
+    <div class="prompt-glow"></div>
+    <div class="container">
+      <div class="section-header">
+        <h2>Consultas Inteligentes de Pacientes (Demo IA)</h2>
+        <p>Prueba nuestro asistente inteligente local. Escribe una pregunta sobre los registros de pacientes y la base de datos SQLite responderá conversacionalmente.</p>
+      </div>
+
+      <div class="prompt-console-card">
+        <div class="console-header">
+          <div class="console-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="console-title">Asistente de Consultas Clínicas - v1.0</span>
+        </div>
+        <div class="console-body">
+          <div class="prompt-suggestions">
+            <span class="suggestion-tag" data-query="Pacientes de Sura con dolor de pecho">Pacientes de Sura con dolor de pecho</span>
+            <span class="suggestion-tag" data-query="Total de dermatología">Total de dermatología</span>
+            <span class="suggestion-tag" data-query="Quiénes tienen tos">Quiénes tienen tos</span>
+            <span class="suggestion-tag" data-query="Pacientes de Sanitas con fiebre">Pacientes de Sanitas con fiebre</span>
+          </div>
+
+          <form id="intelligent-prompt-form" class="prompt-input-form">
+            <div class="prompt-input-wrapper">
+              <i data-lucide="sparkles" class="prompt-icon"></i>
+              <input type="text" id="prompt-input" placeholder="Pregunta algo sobre los registros... (Ej. 'pacientes de sura' o 'cuantos odontologos')" required>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="send"></i> Consultar
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading Spinner -->
+          <div id="prompt-loading" class="prompt-loading hide">
+            <div class="spinner"></div>
+            <p>Consultando base de datos SQLite y analizando semántica...</p>
+          </div>
+
+          <!-- Output Box -->
+          <div id="prompt-output-box" class="prompt-output-box hide">
+            <div class="ai-bubble">
+              <div class="ai-avatar"><i data-lucide="bot"></i></div>
+              <div class="ai-text-content">
+                <p id="prompt-ai-answer"></p>
+              </div>
+            </div>
+
+            <!-- Mini Results Table -->
+            <div id="prompt-results-wrapper" class="prompt-results-wrapper hide">
+              <h4>Registros Relacionados en SQLite:</h4>
+              <div class="table-container mini-table-container">
+                <table class="dashboard-table mini-table">
+                  <thead>
+                    <tr>
+                      <th>Paciente</th>
+                      <th>Especialidad</th>
+                      <th>EPS</th>
+                      <th>Motivo</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prompt-results-tbody">
+                    <!-- Dynamic -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Section (Formulario al Final) -->
+  <section id="registro" class="registration">
+    <div class="registration-glow"></div>
+    <div class="container registration-bottom-container">
+      <div class="form-cta-header">
+        <h2>Solicita tu Cita Médica en Segundos</h2>
+        <p>Rellena el siguiente formulario con tus datos. Nuestro personal médico procesará la solicitud y te llamará en un plazo máximo de 15 minutos para asignar el día y la hora de tu cita.</p>
+      </div>
+
+      <div class="registration-form-wrapper">
+        <form id="patient-registration-form" class="registration-form" novalidate>
+          <h3>Formulario de Admisión Rápida</h3>
+          <p class="form-subtitle">Todos los campos con (*) son obligatorios para validar tu cobertura médica.</p>
+          
+          <div class="form-group">
+            <label for="fullName">Nombre Completo <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="fullName" name="fullName" placeholder="Ej. Mariana Restrepo Ortiz" required>
+            </div>
+            <span class="error-message" id="error-fullName">El nombre completo es requerido (mínimo 3 caracteres)</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo Electrónico <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="mail"></i>
+                <input type="email" id="email" name="email" placeholder="mariana.ortiz@gmail.com" required>
+              </div>
+              <span class="error-message" id="error-email">Ingresa un correo electrónico válido</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono Móvil <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="phone"></i>
+                <input type="tel" id="phone" name="phone" placeholder="Ej. 3157894561" required>
+              </div>
+              <span class="error-message" id="error-phone">Ingresa un número telefónico de 10 dígitos (inicia con 3)</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="specialty">Especialidad Requerida <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="stethoscope"></i>
+                <select id="specialty" name="specialty" required>
+                  <option value="" disabled selected>Selecciona una especialidad</option>
+                  <option value="Medicina General">Medicina General</option>
+                  <option value="Pediatría">Pediatría</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Neurología">Neurología</option>
+                  <option value="Odontología">Odontología</option>
+                  <option value="Dermatología">Dermatología</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-specialty">Selecciona la especialidad médica para tu consulta</span>
+            </div>
+
+            <div class="form-group">
+              <label for="eps">Entidad Promotora de Salud (EPS) <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="heart"></i>
+                <select id="eps" name="eps" required>
+                  <option value="" disabled selected>Selecciona tu EPS</option>
+                  <option value="Sura">Sura</option>
+                  <option value="Sanitas">Sanitas</option>
+                  <option value="Compensar">Compensar</option>
+                  <option value="Coomeva">Coomeva</option>
+                  <option value="Salud Total">Salud Total</option>
+                  <option value="Nueva EPS">Nueva EPS</option>
+                  <option value="Particular (Sin EPS)">Particular (Sin EPS)</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-eps">Selecciona tu EPS de afiliación</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="consultationReason">Motivo de Consulta <span class="required">*</span></label>
+            <div class="input-wrapper textarea-wrapper">
+              <i data-lucide="message-square" class="textarea-icon"></i>
+              <textarea id="consultationReason" name="consultationReason" placeholder="Describe brevemente tus síntomas o dolencias para priorizar tu consulta con el médico especialista..." required></textarea>
+            </div>
+            <span class="error-message" id="error-consultationReason">Por favor describe brevemente el motivo (mínimo 10 caracteres)</span>
+          </div>
+
+          <div class="form-checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">Acepto la <a href="#">Política de tratamiento de datos personales</a> de VitaClinic para el agendamiento médico. <span class="required">*</span></label>
+          </div>
+          <span class="error-message" id="error-terms">Debes aceptar los términos y condiciones de tratamiento de datos</span>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            <i data-lucide="calendar"></i> Solicitar Mi Cita Prioritaria
+          </button>
+        </form>
+
+        <!-- Form Success State -->
+        <div id="form-success-card" class="form-success-card hide">
+          <i data-lucide="check-circle" class="success-icon"></i>
+          <h3>¡Solicitud Recibida!</h3>
+          <p>Tu información se ha guardado exitosamente en nuestra base de datos prioritaria.</p>
+          <div class="success-details">
+            <p><strong>Paciente:</strong> <span id="success-patient-name"></span></p>
+            <p><strong>Especialidad:</strong> <span id="success-specialty"></span></p>
+            <p><strong>EPS:</strong> <span id="success-eps"></span></p>
+          </div>
+          <p class="success-footer">Nuestro equipo médico te llamará al teléfono <span id="success-patient-phone"></span> en los próximos 15 minutos para agendar la hora exacta.</p>
+          <button id="success-reset-btn" class="btn btn-primary">Registrar Otra Consulta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard / Registros Modal (Desplegable) -->
+  <div id="dashboard-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>
+          <i data-lucide="layout-dashboard"></i> 
+          Panel de Pacientes Registrados <span class="badge-count" id="dashboard-count">20</span>
+        </h2>
+        <span class="close-btn" id="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Aquí se listan los pacientes captados para demostración y depuración de la landing page. Los nuevos registros que agregues se insertarán en esta lista en tiempo real.</p>
+        
+        <div class="dashboard-controls">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-patients" placeholder="Buscar por nombre o motivo...">
+          </div>
+          <div class="filter-box">
+            <select id="filter-specialty">
+              <option value="">Todas las especialidades</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Neurología">Neurología</option>
+              <option value="Odontología">Odontología</option>
+              <option value="Dermatología">Dermatología</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Contacto</th>
+                <th>Especialidad</th>
+                <th>EPS</th>
+                <th>Motivo de Consulta</th>
+                <th>Fecha de Registro</th>
+              </tr>
+            </thead>
+            <tbody id="patients-table-body">
+              <!-- JS will populate rows here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <i data-lucide="activity" class="logo-icon"></i>
+          <span>VitaClinic</span>
+        </a>
+        <p>Innovación médica al servicio de tu bienestar. Tu salud está en las mejores manos.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Políticas</h4>
+        <a href="#">Tratamiento de Datos</a>
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Políticas de Cookies</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p><i data-lucide="map-pin"></i> Av. Carrera 45 # 100 - 80, Bogotá</p>
+        <p><i data-lucide="phone"></i> +57 (601) 543-2100</p>
+        <p><i data-lucide="mail"></i> contacto@vitaclinic.com.co</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VitaClinic. Todos los derechos reservados. Diseñado para optimización de captación de pacientes.</p>
+    </div>
+  </footer>
+
+  <!-- JS Code -->
+  <script src="app.js"></script>
+</body>
+</html>

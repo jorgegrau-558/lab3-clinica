@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - VitaClinic SQLite CRUD</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="admin-body">
+
+  <!-- Navigation Bar (Header) -->
+  <header class="navbar admin-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i data-lucide="activity" class="logo-icon"></i>
+        <span>VitaClinic Admin</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">
+          <i data-lucide="arrow-left"></i> Volver a Landing
+        </a>
+        <button id="add-patient-btn" class="btn btn-primary">
+          <i data-lucide="plus-circle"></i> Nuevo Registro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Main Dashboard Content -->
+  <main class="admin-main">
+    <div class="container">
+      
+      <!-- Stats Summary Section -->
+      <section class="stats-summary">
+        <div class="stat-card">
+          <div class="stat-icon bg-primary-light"><i data-lucide="users"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-total">0</h3>
+            <p>Total Pacientes</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bg-secondary-light"><i data-lucide="shield-check"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-eps">0</h3>
+            <p>EPS Registradas</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bg-accent-light"><i data-lucide="clock"></i></div>
+          <div class="stat-info">
+            <h3>Hoy</h3>
+            <p>Últimos registros en tiempo real</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Insights Engine Section -->
+      <section class="ai-insights-section">
+        <div class="ai-insights-header">
+          <div class="ai-insights-title-row">
+            <div class="ai-insights-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <div>
+              <h2>AI Insights Engine</h2>
+              <p>Analiza leads específicos por nombre y objetivo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-insights-body">
+          <form id="ai-insights-form" class="ai-insights-input-form">
+            <div class="ai-insights-input-wrapper">
+              <input type="text" id="ai-insights-input" placeholder="Analiza el lead Pepito Perez" value="Analiza el lead Pepito Perez" required>
+              <button type="submit" class="ai-insights-send-btn" aria-label="Enviar consulta">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </form>
+
+          <div class="ai-insights-strategies">
+            <button type="button" class="strategy-btn active" data-strategy="VIP">
+              <i data-lucide="target"></i> Segmentación VIP
+            </button>
+            <button type="button" class="strategy-btn" data-strategy="ROI">
+              <i data-lucide="trending-up"></i> Optimizar ROI
+            </button>
+            <button type="button" class="strategy-btn" data-strategy="Resumen">
+              <i data-lucide="message-square"></i> Resumen Ejecutivo
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div id="ai-insights-loading" class="ai-insights-loading hide">
+            <div class="spinner"></div>
+            <p>Procesando datos en el motor de insights...</p>
+          </div>
+
+          <!-- Result View -->
+          <div id="ai-insights-result" class="ai-insights-result">
+            <div class="ai-insights-quote-wrapper">
+              <span class="quote-bar"></span>
+              <p id="ai-insights-text">
+                "Análisis Personalizado para Pepito Perez: He analizado su objetivo estratégico: \"Quiero aumentar mis clientes en un 30% anual\". Considerando su presupuesto de $5k+ y su rol como CEO, mi recomendación es presentar una propuesta técnica centrada en la automatización de este objetivo específico. Un caso de éxito similar para un perfil CEO logró un incremento del 20% en eficiencia en el primer trimestre."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Database Management Area -->
+      <section class="database-section">
+        <div class="db-header">
+          <h2>Gestión de Pacientes (SQLite Local)</h2>
+          <p>Consulta, edita, elimina o agrega registros médicos de forma dinámica en la base de datos local SQLite.</p>
+        </div>
+
+        <div class="dashboard-controls">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-patients" placeholder="Buscar por nombre, correo o motivo...">
+          </div>
+          <div class="filter-box">
+            <select id="filter-specialty">
+              <option value="">Todas las especialidades</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Neurología">Neurología</option>
+              <option value="Odontología">Odontología</option>
+              <option value="Dermatología">Dermatología</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container admin-table-container">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Contacto</th>
+                <th>Especialidad</th>
+                <th>EPS</th>
+                <th>Motivo de Consulta</th>
+                <th>Registrado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="patients-table-body">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Edit / Add Patient Modal Dialog -->
+  <div id="patient-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">
+          <i data-lucide="user-plus"></i> 
+          Registrar Nuevo Paciente
+        </h2>
+        <span class="close-btn" id="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="modal-patient-form" novalidate>
+          <input type="hidden" id="patient-id" name="id">
+          
+          <div class="form-group">
+            <label for="modal-fullName">Nombre Completo <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="modal-fullName" name="fullName" required>
+            </div>
+            <span class="error-message" id="error-modal-fullName">El nombre completo es requerido (mínimo 3 caracteres)</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modal-email">Correo Electrónico <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="mail"></i>
+                <input type="email" id="modal-email" name="email" required>
+              </div>
+              <span class="error-message" id="error-modal-email">Ingresa un correo electrónico válido</span>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-phone">Teléfono Móvil <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="phone"></i>
+                <input type="tel" id="modal-phone" name="phone" required>
+              </div>
+              <span class="error-message" id="error-modal-phone">Ingresa un número telefónico de 10 dígitos (inicia con 3)</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modal-specialty">Especialidad Requerida <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="stethoscope"></i>
+                <select id="modal-specialty" name="specialty" required>
+                  <option value="" disabled selected>Selecciona una especialidad</option>
+                  <option value="Medicina General">Medicina General</option>
+                  <option value="Pediatría">Pediatría</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Neurología">Neurología</option>
+                  <option value="Odontología">Odontología</option>
+                  <option value="Dermatología">Dermatología</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-modal-specialty">Selecciona la especialidad médica</span>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-eps">Entidad Promotora de Salud (EPS) <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i data-lucide="heart"></i>
+                <select id="modal-eps" name="eps" required>
+                  <option value="" disabled selected>Selecciona tu EPS</option>
+                  <option value="Sura">Sura</option>
+                  <option value="Sanitas">Sanitas</option>
+                  <option value="Compensar">Compensar</option>
+                  <option value="Coomeva">Coomeva</option>
+                  <option value="Salud Total">Salud Total</option>
+                  <option value="Nueva EPS">Nueva EPS</option>
+                  <option value="Particular (Sin EPS)">Particular (Sin EPS)</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-modal-eps">Selecciona tu EPS</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-consultationReason">Motivo de Consulta <span class="required">*</span></label>
+            <div class="input-wrapper textarea-wrapper">
+              <i data-lucide="message-square" class="textarea-icon"></i>
+              <textarea id="modal-consultationReason" name="consultationReason" required></textarea>
+            </div>
+            <span class="error-message" id="error-modal-consultationReason">Por favor detalla el motivo de la consulta (mínimo 10 caracteres)</span>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" id="cancel-modal-btn" class="btn btn-outline">Cancelar</button>
+            <button type="submit" id="save-modal-btn" class="btn btn-primary">
+              <i data-lucide="save"></i> Guardar Registro
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 VitaClinic. Sistema administrativo de base de datos SQLite y control CRUD.</p>
+    </div>
+  </footer>
+
+  <!-- Admin JS logic -->
+  <script src="admin.js"></script>
+</body>
+</html>
